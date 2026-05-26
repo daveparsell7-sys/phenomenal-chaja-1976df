@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pincher Creek No. 9 | Alberta SouthWest</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; color: #1a1a2e; background: #fff; line-height: 1.65; }
+
+/* NAV */
+.nav { background: #24413A; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo-mark { width: 34px; height: 34px; background: #A69472; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #fff; letter-spacing: 0.5px; }
+.nav-logo-text { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.2; }
+.nav-logo-sub { font-size: 10px; font-weight: 400; color: #94A3B8; letter-spacing: 1.2px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 2px; list-style: none; }
+.nav-links a { color: #CBD5E1; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 4px; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { background: #A69472; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: 4px; }
+
+/* HERO */
+.hero { position: relative; height: 400px; overflow: hidden; }
+.hero-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #24413A 0%, #3F5952 50%, #7B8C87 100%); }
+.hero svg { position: absolute; bottom: 0; left: 0; width: 100%; }
+.hero-content { position: relative; z-index: 10; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 60px 44px; }
+.hero-region { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #A69472; margin-bottom: 10px; }
+.hero-title { font-size: 48px; font-weight: 700; color: #fff; line-height: 1.05; margin-bottom: 12px; }
+.hero-sub { font-size: 17px; color: rgba(255,255,255,0.75); margin-bottom: 20px; font-weight: 300; max-width: 500px; }
+.hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-tag { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+.hero-tag.gold { background: rgba(166,148,114,0.25); border-color: rgba(166,148,114,0.4); }
+
+/* BREADCRUMB */
+.breadcrumb { background: #eef1f0; border-bottom: 1px solid #dce5e2; padding: 11px 60px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5E6E68; }
+.breadcrumb a { color: #5E6E68; text-decoration: none; }
+.breadcrumb a:hover { color: #24413A; }
+.bc-sep { color: #B0AAA0; }
+.bc-cur { color: #24413A; font-weight: 500; }
+
+/* LAYOUT */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 60px; }
+.section { padding: 60px 0; border-bottom: 1px solid #E5E0D8; }
+.section:last-child { border-bottom: none; }
+.s-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #A69472; margin-bottom: 8px; }
+.s-title { font-size: 28px; font-weight: 700; color: #24413A; line-height: 1.2; margin-bottom: 8px; }
+.s-sub { font-size: 15px; color: #5E6E68; line-height: 1.65; max-width: 620px; }
+
+/* LOCALINTEL BADGE */
+.li-badge { display: inline-flex; align-items: center; gap: 6px; background: #EEF3FF; border: 1px solid #C7D6FC; color: #1B3CA6; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.3px; margin-bottom: 14px; }
+.li-dot { width: 6px; height: 6px; border-radius: 50%; background: #265BF5; flex-shrink: 0; }
+
+/* OVERVIEW */
+.overview-grid { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: start; }
+.overview-body p { color: #374151; line-height: 1.85; margin-bottom: 14px; font-size: 15.5px; }
+.overview-body p:last-child { margin-bottom: 0; }
+.callout { background: #eef1f0; border-left: 4px solid #3F5952; padding: 18px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; }
+.callout-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #3F5952; margin-bottom: 6px; }
+.callout-text { font-size: 14px; color: #4B5563; line-height: 1.65; }
+
+/* SIDEBAR QUICK FACTS */
+.qf-card { background: #24413A; border-radius: 12px; padding: 24px; }
+.qf-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #A69472; margin-bottom: 16px; }
+.qf-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.qf-row:last-of-type { border-bottom: none; }
+.qf-key { font-size: 13px; color: rgba(255,255,255,0.6); }
+.qf-val { font-size: 18px; font-weight: 700; color: #fff; }
+.qf-unit { font-size: 11px; color: rgba(255,255,255,0.4); margin-left: 2px; }
+.qf-link { display: block; background: #A69472; color: #fff; text-align: center; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin-top: 18px; }
+
+/* STAT WIDGETS — styled to match actual platform screenshots */
+.widgets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.widget {
+  background: #fff;
+  border: 1px solid #E8E4DC;
+  border-radius: 10px;
+  padding: 20px 24px 0;
+  overflow: hidden;
+  position: relative;
+}
+.widget-title { font-size: 14px; font-weight: 500; color: #1a1a2e; margin-bottom: 4px; }
+.widget-value { font-size: 40px; font-weight: 700; color: #1a1a2e; line-height: 1.15; margin: 12px 0 0; letter-spacing: -1px; }
+.widget-chart { height: 70px; margin-top: 8px; position: relative; overflow: hidden; }
+.widget-chart svg { width: 100%; height: 100%; }
+.widget-source { font-size: 11px; color: #7B8C87; padding: 8px 0 14px; }
+
+/* STORIES */
+.stories-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.story-card { background: #fff; border: 1px solid #E5E0D8; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; }
+.story-date { font-size: 12px; color: #7B8C87; margin-bottom: 10px; font-weight: 500; }
+.story-title { font-size: 17px; font-weight: 700; color: #24413A; line-height: 1.3; margin-bottom: 12px; }
+.story-snapshot { font-size: 14px; color: #4B5563; line-height: 1.7; margin-bottom: 16px; }
+.story-bullets { list-style: none; margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+.story-bullets li { font-size: 13px; color: #374151; line-height: 1.55; padding-left: 14px; position: relative; }
+.story-bullets li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #265BF5; }
+.story-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid #EEEBE5; display: flex; align-items: center; justify-content: space-between; }
+.story-tag { font-size: 11px; font-weight: 600; color: #6086F5; background: #EEF3FF; padding: 4px 10px; border-radius: 20px; }
+.story-link { font-size: 13px; font-weight: 600; color: #265BF5; text-decoration: none; display: flex; align-items: center; gap: 4px; }
+.story-link:hover { text-decoration: underline; }
+
+/* REPORTS */
+.reports-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.report-card { background: #fff; border: 1px solid #E5E0D8; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
+.report-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px; flex-shrink: 0; }
+.report-icon.community { background: #EEF3FF; }
+.report-icon.economic { background: #E8F8EE; }
+.report-icon.workforce { background: #FFF3E0; }
+.report-icon.housing { background: #FCE8E8; }
+.report-type { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #7B8C87; margin-bottom: 6px; }
+.report-title { font-size: 16px; font-weight: 700; color: #24413A; line-height: 1.3; margin-bottom: 10px; }
+.report-desc { font-size: 13px; color: #5E6E68; line-height: 1.65; margin-bottom: 16px; flex-grow: 1; }
+.report-meta { font-size: 11px; color: #7B8C87; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.report-download { display: block; background: #24413A; color: #fff; text-align: center; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin-top: auto; }
+.report-download:hover { background: #265BF5; }
+
+/* FOOTER */
+.footer { background: #24413A; padding: 48px 60px 32px; margin-top: 0; }
+.footer-inner { max-width: 1160px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 220px 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.footer-brand-sub { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.6; margin-bottom: 14px; }
+.footer-powered { background: rgba(38,91,245,0.12); border: 1px solid rgba(38,91,245,0.25); border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #B8C8F7; text-align: center; line-height: 1.5; }
+.footer-powered strong { display: block; color: #fff; margin-bottom: 1px; font-size: 12px; }
+.footer-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #A69472; margin-bottom: 14px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 9px; }
+.footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+.footer-back { color: rgba(255,255,255,0.4); font-size: 13px; text-decoration: none; }
+.footer-back:hover { color: #fff; }
+
+.mt-20 { margin-top: 20px; }
+.mt-28 { margin-top: 28px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">ASW</div>
+    <div>
+      <div class="nav-logo-text">Alberta SouthWest</div>
+      <div class="nav-logo-sub">Regional Alliance</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Invest</a></li>
+    <li><a href="#">Visit Us</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Explore the Region</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-sky"></div>
+  <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" style="height:200px">
+    <polygon points="0,200 0,110 100,70 200,95 290,45 390,80 470,30 560,75 650,20 740,70 830,15 920,65 1020,10 1120,60 1220,18 1330,65 1440,40 1440,200" fill="rgba(36,65,58,0.65)"/>
+    <polygon points="0,200 0,140 100,118 200,132 300,100 400,125 500,90 600,118 700,85 800,115 900,80 1000,110 1100,78 1200,108 1300,88 1400,115 1440,100 1440,200" fill="rgba(36,65,58,0.88)"/>
+    <polygon points="0,200 0,170 150,155 300,165 450,148 600,162 750,145 900,160 1050,142 1200,158 1350,146 1440,155 1440,200" fill="#24413A"/>
+    <polygon points="650,20 672,48 628,48" fill="rgba(255,255,255,0.28)"/>
+    <polygon points="830,15 854,44 806,44" fill="rgba(255,255,255,0.32)"/>
+    <polygon points="1020,10 1046,42 994,42" fill="rgba(255,255,255,0.36)"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-region">Alberta SouthWest — Member Community</div>
+    <h1 class="hero-title">Pincher Creek No. 9</h1>
+    <p class="hero-sub">A rural municipality in the foothills of Southwest Alberta — rooted in agriculture, evolving into diversified services and skilled trades.</p>
+    <div class="hero-tags">
+      <span class="hero-tag gold">Population: 3,176</span>
+      <span class="hero-tag">Rural Municipality</span>
+      <span class="hero-tag">Agriculture &amp; Energy</span>
+      <span class="hero-tag">Cardston County Region</span>
+    </div>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Home</a><span class="bc-sep">›</span>
+  <a href="#">Communities</a><span class="bc-sep">›</span>
+  <span class="bc-cur">Pincher Creek No. 9</span>
+</div>
+
+<div class="wrap">
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="s-label">Community Overview</div>
+    <h2 class="s-title">About Pincher Creek No. 9</h2>
+    <div class="overview-grid">
+      <div class="overview-body">
+        <p>Pincher Creek No. 9 is a sparsely settled rural municipality in the foothills of Southwest Alberta, covering a wide area of rangelands, foothills terrain, and agricultural land west and south of the Town of Pincher Creek. The municipality is part of the Alberta SouthWest Regional Alliance and contributes to one of the province's most distinctive landscapes — where the prairies end and the Rockies begin.</p>
+        <p>The community's economic identity is firmly anchored in agriculture, with land-based work defining much of the local employment and cultural character. At the same time, the past five years have brought meaningful diversification, with growth in professional services, construction, health care, and education pointing to an evolving labour force that extends well beyond its traditional primary-sector base.</p>
+        <p>With a median age of 49.6 and a population spread heavily across older working-age and early retirement cohorts, Pincher Creek No. 9 reflects a broader rural Alberta trend. The housing stock is dominated by owner-occupied single-detached homes, shelter affordability is generally sound for owners, and the community's commuting patterns show a strong local employment base — most workers reach their jobs in under 15 minutes.</p>
+        <div class="callout">
+          <div class="callout-label">Regional Context</div>
+          <p class="callout-text">Pincher Creek No. 9 sits adjacent to the Town of Pincher Creek and within reach of Castle Mountain Resort and Waterton Lakes National Park, giving it proximity to tourism corridors alongside its agricultural and energy sector base. Wind energy infrastructure is a visible feature of the surrounding landscape.</p>
+        </div>
+      </div>
+      <div>
+        <div class="qf-card">
+          <div class="qf-title">Quick Facts — 2021 Census</div>
+          <div class="qf-row"><span class="qf-key">Total Population</span><span><span class="qf-val">3,176</span></span></div>
+          <div class="qf-row"><span class="qf-key">Median Age</span><span><span class="qf-val">49.6</span><span class="qf-unit">yrs</span></span></div>
+          <div class="qf-row"><span class="qf-key">Median Family Income</span><span><span class="qf-val">$78.65k</span></span></div>
+          <div class="qf-row"><span class="qf-key">Occupied Dwellings</span><span><span class="qf-val">1,288</span></span></div>
+          <div class="qf-row"><span class="qf-key">Labour Force</span><span><span class="qf-val">1,630</span></span></div>
+          <div class="qf-row"><span class="qf-key">Largest Employer</span><span><span class="qf-val" style="font-size:13px;font-weight:600">Agriculture</span></span></div>
+          <a href="#" class="qf-link">↓ Download Community Overview</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT WIDGETS -->
+  <section class="section">
+    <div class="li-badge"><div class="li-dot"></div>Live Data — Powered by Localintel</div>
+    <div class="s-label">Key Indicators</div>
+    <h2 class="s-title">Community Data at a Glance</h2>
+    <p class="s-sub">These widgets are embedded directly from the Localintel platform — always current, always sourced, and embeddable on any page via iframe.</p>
+
+    <div class="widgets-grid">
+
+      <!-- Widget 1: Total Population -->
+      <div class="widget">
+        <div class="widget-title">Total Population</div>
+        <div class="widget-value">3,176</div>
+        <div class="widget-chart">
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#265BF5" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#265BF5" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,35 C30,32 60,28 90,30 S150,35 180,38 S240,34 270,30 S290,32 300,31" fill="none" stroke="#265BF5" stroke-width="2" stroke-linecap="round"/>
+            <path d="M0,35 C30,32 60,28 90,30 S150,35 180,38 S240,34 270,30 S290,32 300,31 L300,60 L0,60Z" fill="url(#g1)"/>
+          </svg>
+        </div>
+        <div class="widget-source">Statistics Canada · 2021 Census</div>
+      </div>
+
+      <!-- Widget 2: Median Age -->
+      <div class="widget">
+        <div class="widget-title">Median Age</div>
+        <div class="widget-value">49.6</div>
+        <div class="widget-chart">
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#265BF5" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#265BF5" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,42 C50,41 100,38 150,34 S220,30 270,28 S285,27 300,26" fill="none" stroke="#265BF5" stroke-width="2" stroke-linecap="round"/>
+            <path d="M0,42 C50,41 100,38 150,34 S220,30 270,28 S285,27 300,26 L300,60 L0,60Z" fill="url(#g2)"/>
+          </svg>
+        </div>
+        <div class="widget-source">Statistics Canada · 2021 Census</div>
+      </div>
+
+      <!-- Widget 3: Median Family Total Income -->
+      <div class="widget">
+        <div class="widget-title">Median Family Total Income</div>
+        <div class="widget-value">$78.65k</div>
+        <div class="widget-chart">
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#265BF5" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#265BF5" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,40 C60,40 120,39 180,38 S240,38 280,37 S292,37 300,36" fill="none" stroke="#265BF5" stroke-width="2" stroke-linecap="round"/>
+            <path d="M0,40 C60,40 120,39 180,38 S240,38 280,37 S292,37 300,36 L300,60 L0,60Z" fill="url(#g3)"/>
+          </svg>
+        </div>
+        <div class="widget-source">Statistics Canada · 2021 Census</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STORIES / INSIGHTS -->
+  <section class="section">
+    <div class="li-badge"><div class="li-dot"></div>Platform Content — Powered by Localintel</div>
+    <div class="s-label">Community Insights</div>
+    <h2 class="s-title">What the Data Tells Us</h2>
+    <p class="s-sub">These stories are generated from the Localintel platform — data-backed, plain-English narratives your team can publish, share, or export to Word for editing.</p>
+
+    <div class="stories-grid">
+
+      <!-- Story 1 -->
+      <div class="story-card">
+        <div class="story-date">Apr 12, 2026 · Workforce</div>
+        <div class="story-title">Pincher Creek No. 9 Builds a Broader Workforce Beyond Its Agricultural Core</div>
+        <p class="story-snapshot">The labour force remains anchored in agriculture — but the bigger story is diversification. Strong gains in professional services, health care, construction, and education point to a rural economy expanding into more varied and skilled employment than its traditional profile suggests.</p>
+        <ul class="story-bullets">
+          <li>Agriculture remained the largest employer at 400 workers (24.5%), despite a 12.1% five-year decline.</li>
+          <li>Professional, scientific and technical services surged 130.8% to 150 workers — far above Alberta's 6.0% gain.</li>
+          <li>Health care grew 20.7% to 175 workers; construction rose 11.1% to 150, against an 11.0% provincial decline.</li>
+        </ul>
+        <div class="story-footer">
+          <span class="story-tag">Workforce</span>
+          <a href="#" class="story-link">Read full story →</a>
+        </div>
+      </div>
+
+      <!-- Story 2 -->
+      <div class="story-card">
+        <div class="story-date">Apr 12, 2026 · Demographics</div>
+        <div class="story-title">Pincher Creek No. 9 Balances Youth Presence With a Fast-Expanding Senior Population</div>
+        <p class="story-snapshot">A distinctive age structure anchored by strong school-age cohorts and a particularly large population in late working age and early retirement years. The biggest groups were ages 60–64, 65–69, and 70–74, while notable gains among residents 25–29 and 35–39 show demographic momentum at both ends.</p>
+        <ul class="story-bullets">
+          <li>Largest age bands: 60–64 years (320 people), 65–69 (310), and 70–74 (270).</li>
+          <li>Growth was strongest in select younger segments: ages 25–29 rose 50.0% to 150; ages 35–39 increased 28.6% to 180.</li>
+          <li>Older cohorts also expanded sharply: ages 70–74 grew 42.1%, ages 80–84 climbed 45.5%.</li>
+        </ul>
+        <div class="story-footer">
+          <span class="story-tag">Demographics</span>
+          <a href="#" class="story-link">Read full story →</a>
+        </div>
+      </div>
+
+      <!-- Story 3 -->
+      <div class="story-card">
+        <div class="story-date">Apr 12, 2026 · Commuting</div>
+        <div class="story-title">Pincher Creek No. 9 Balances Strong Local Commutes With a Rising Long-Distance Edge</div>
+        <p class="story-snapshot">A commuting profile shaped by short travel times and emerging long-distance trips. In 2021, the largest group of workers travelled less than 15 minutes — reinforcing strong local employment — while commutes of 60 minutes and over also grew sharply, moving against Alberta's across-the-board declines.</p>
+        <ul class="story-bullets">
+          <li>Largest commute group: under 15 minutes at 345 workers, narrowly ahead of 335 workers travelling 15–29 minutes.</li>
+          <li>Short commutes rose 46.8% over five years; long commutes (60 min+) increased 43.8%.</li>
+          <li>Pincher Creek No. 9 grew in three commute categories where Alberta declined across all five.</li>
+        </ul>
+        <div class="story-footer">
+          <span class="story-tag">Commuting</span>
+          <a href="#" class="story-link">Read full story →</a>
+        </div>
+      </div>
+
+      <!-- Story 4 -->
+      <div class="story-card">
+        <div class="story-date">Apr 12, 2026 · Occupations</div>
+        <div class="story-title">Pincher Creek No. 9 Builds Workforce Momentum in Resource and Trade Occupations</div>
+        <p class="story-snapshot">The workforce is anchored by practical, land-based and operational occupations — led by natural resources and agriculture roles with 420 employed residents, followed by trades at 310. Recent growth in these fields outpaced Alberta in key categories, reinforcing the municipality's distinct employment profile.</p>
+        <ul class="story-bullets">
+          <li>Natural resources and agriculture occupations are the largest segment at 420 employed residents, followed by trades (310) and sales and service (250).</li>
+          <li>Natural resources and agriculture rose 95.3% locally versus 37.2% provincially; trades grew 37.8% vs. Alberta's 8.7%.</li>
+          <li>Health occupations fell 8.0% locally despite a 21.3% provincial gain — a notable divergence from the Alberta trend.</li>
+        </ul>
+        <div class="story-footer">
+          <span class="story-tag">Occupations</span>
+          <a href="#" class="story-link">Read full story →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="section">
+    <div class="li-badge"><div class="li-dot"></div>Platform Reports — Powered by Localintel</div>
+    <div class="s-label">Downloadable Reports</div>
+    <h2 class="s-title">In-Depth Community Reports</h2>
+    <p class="s-sub">Consultant-quality PDFs generated from the Localintel platform. Shareable via link, exportable as PDF, and always up to date.</p>
+
+    <div class="reports-grid">
+
+      <div class="report-card">
+        <div class="report-icon community">📋</div>
+        <div class="report-type">Overview Report · 24 pages</div>
+        <div class="report-title">Community Overview</div>
+        <p class="report-desc">Demographics, housing, household types, labour market, education, income, and age structure — a complete statistical portrait of Pincher Creek No. 9.</p>
+        <div class="report-meta">
+          <span>📅 April 24, 2026</span>
+          <span>· Statistics Canada</span>
+        </div>
+        <a href="#" class="report-download">↓ Download PDF</a>
+      </div>
+
+      <div class="report-card">
+        <div class="report-icon economic">📈</div>
+        <div class="report-type">Economic Report · 15 pages</div>
+        <div class="report-title">Economic Report</div>
+        <p class="report-desc">Employment rate, business establishments by sector and size, household and individual income distribution, labour force participation, and work activity patterns.</p>
+        <div class="report-meta">
+          <span>📅 April 24, 2026</span>
+          <span>· Statistics Canada</span>
+        </div>
+        <a href="#" class="report-download">↓ Download PDF</a>
+      </div>
+
+      <div class="report-card">
+        <div class="report-icon workforce">👷</div>
+        <div class="report-type">Workforce Report · 18 pages</div>
+        <div class="report-title">Workforce Report</div>
+        <p class="report-desc">Place of work, labour force status, employment by industry and occupation, education attainment, class of worker, and commuting patterns for the resident labour force.</p>
+        <div class="report-meta">
+          <span>📅 April 24, 2026</span>
+          <span>· Statistics Canada</span>
+        </div>
+        <a href="#" class="report-download">↓ Download PDF</a>
+      </div>
+
+      <div class="report-card">
+        <div class="report-icon housing">🏡</div>
+        <div class="report-type">Housing Report · 24 pages</div>
+        <div class="report-title">Housing Report</div>
+        <p class="report-desc">Dwelling types, tenure, median values, shelter costs, core housing need, affordability by tenure, construction periods, and household crowding indicators.</p>
+        <div class="report-meta">
+          <span>📅 April 24, 2026</span>
+          <span>· Statistics Canada</span>
+        </div>
+        <a href="#" class="report-download">↓ Download PDF</a>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /wrap -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Alberta SouthWest</div>
+        <div class="footer-brand-sub">Regional Alliance of 15 communities where the prairies meet the Rockies.</div>
+        <div class="footer-powered">
+          <strong>Community data powered by</strong>
+          Localintel Platform
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Communities</div>
+        <ul>
+          <li><a href="#">Pincher Creek No. 9</a></li>
+          <li><a href="#">Town of Pincher Creek</a></li>
+          <li><a href="#">Crowsnest Pass</a></li>
+          <li><a href="#">Fort Macleod</a></li>
+          <li><a href="#">View All 15 →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Invest</div>
+        <ul>
+          <li><a href="#">Investor Overview</a></li>
+          <li><a href="#">Economic Data</a></li>
+          <li><a href="#">Real Estate Listings</a></li>
+          <li><a href="#">Regional Business License</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Organization</div>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Alberta SouthWest Regional Alliance. All rights reserved.</span>
+      <a href="#" class="footer-back">↑ Back to top</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
